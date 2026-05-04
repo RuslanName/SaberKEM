@@ -1,0 +1,19 @@
+{
+  "name": "saber-kem-workspace",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "build:native": "npm run build:native -w saber-kem-server",
+    "setup": "npm run build:native && npm run build -w saber-kem-server",
+    "server:dev": "npm run dev -w saber-kem-server",
+    "client:dev": "npm run dev -w saber-kem-client",
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev -w saber-kem-server\" \"npm run dev -w saber-kem-client\"",
+    "test": "npm test -w saber-kem-server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

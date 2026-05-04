@@ -1,0 +1,3 @@
+[submodule "reference-saber"]
+	path = reference-saber
+	url = https://github.com/KULeuven-COSIC/SABER.git
