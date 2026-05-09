@@ -20,6 +20,51 @@ type DecMeta = {
   sharedSecretBytes: number;
 };
 
+type CourseworkParams = {
+  l: number;
+  n: number;
+  epsilonQ: number;
+  epsilonP: number;
+  epsilonT: number;
+  q: number;
+  p: number;
+  T: number;
+  mu: number;
+  h1: number;
+  h2: number;
+};
+
+export type CourseworkResult = {
+  mode: KemMode;
+  params: CourseworkParams;
+  formulas: {
+    keygen: string;
+    encapsulate: string;
+    decapsulate: string;
+    kemFo: string;
+  };
+  run: {
+    keygen: {
+      mode: KemMode;
+      publicKey: string;
+      secretKey: string;
+      meta: KeygenMeta;
+    };
+    encapsulation: {
+      mode: KemMode;
+      ciphertext: string;
+      sharedSecret: string;
+      meta: EncMeta;
+    };
+    decapsulation: {
+      mode: KemMode;
+      sharedSecret: string;
+      meta: DecMeta;
+    };
+    sharedSecretMatches: boolean;
+  };
+};
+
 const apiRoot = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
 
 const jsonHeaders = { 'Content-Type': 'application/json' };
@@ -85,4 +130,8 @@ export function postDemo(mode: KemMode, exposeSensitive: boolean) {
     steps: { name: string; title: string; description: string }[];
     preview: Record<string, string>;
   }>('/api/demo/run', { mode, exposeSensitive });
+}
+
+export function postCoursework(mode: KemMode) {
+  return postJson<CourseworkResult>('/api/kem/coursework', { mode });
 }

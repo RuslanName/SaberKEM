@@ -30,6 +30,38 @@ export class KemInputError extends Error {
   }
 }
 
+type ModeCourseworkParams = {
+  l: number;
+  n: number;
+  epsilonQ: number;
+  epsilonP: number;
+  epsilonT: number;
+  q: number;
+  p: number;
+  T: number;
+  mu: number;
+  h1: number;
+  h2: number;
+};
+
+const modeCourseworkParams: Record<KemMode, ModeCourseworkParams> = {
+  lightsaber: makeCourseworkParams(2, 3, 10),
+  saber: makeCourseworkParams(3, 4, 8),
+  firesaber: makeCourseworkParams(4, 6, 6),
+};
+
+function makeCourseworkParams(l: number, epsilonT: number, mu: number): ModeCourseworkParams {
+  const n = 256;
+  const epsilonQ = 13;
+  const epsilonP = 10;
+  const q = 2 ** epsilonQ;
+  const p = 2 ** epsilonP;
+  const T = 2 ** epsilonT;
+  const h1 = 2 ** (epsilonQ - epsilonP - 1);
+  const h2 = 2 ** (epsilonP - 2) - 2 ** (epsilonP - epsilonT - 1) + h1;
+  return { l, n, epsilonQ, epsilonP, epsilonT, q, p, T, mu, h1, h2 };
+}
+
 export function kemKeygen(mode: KemMode): KeygenResult {
   const n = loadForMode(mode);
   const sz = n.sizes();
@@ -85,6 +117,35 @@ export function kemDecapsulate(
     meta: {
       algorithmRu: modeAlgNameRu(mode),
       sharedSecretBytes: sz.sharedSecretBytes,
+    },
+  };
+}
+
+export function kemCourseworkComputation(mode: KemMode) {
+  const params = modeCourseworkParams[mode];
+  const keygen = kemKeygen(mode);
+  const encapsulation = kemEncapsulate(mode, keygen.publicKey);
+  const decapsulation = kemDecapsulate(mode, encapsulation.ciphertext, keygen.secretKey);
+
+  return {
+    mode,
+    params,
+    formulas: {
+      keygen:
+        "A = gen(seed_A), s = beta_mu(r), b = (A^T * s + h) mod q >> (epsilon_q - epsilon_p), pk = (seed_A, b), sk = s",
+      encapsulate:
+        "A = gen(seed_A), s' = beta_mu(r), b' = (A * s' + h) mod q >> (epsilon_q - epsilon_p), v' = b^T * s' mod p, c_m = (v' + h1 - 2^(epsilon_p - 1)*m) mod p >> (epsilon_p - epsilon_T), c = (c_m, b')",
+      decapsulate:
+        "v = b'^T * s mod p, m' = (v - 2^(epsilon_p - epsilon_T)*c_m + h2) mod p >> (epsilon_p - 1)",
+      kemFo:
+        "pkh = F(pk), (r, K_hat) = G(pkh, m), K = H(H(c, K_hat))",
+    },
+    run: {
+      keygen,
+      encapsulation,
+      decapsulation,
+      sharedSecretMatches:
+        encapsulation.sharedSecret === decapsulation.sharedSecret,
     },
   };
 }

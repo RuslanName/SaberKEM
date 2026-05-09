@@ -7,6 +7,7 @@ type TracePanelProps = {
   traceKeygen: TraceEntry | null;
   traceEnc: TraceEntry | null;
   traceDec: TraceEntry | null;
+  reportMode: boolean;
 };
 
 type TraceDetailsProps = {
@@ -42,17 +43,46 @@ function TraceBlock({ entry }: { entry: TraceEntry }) {
   );
 }
 
-export function TracePanel({ traceKeygen, traceEnc, traceDec }: TracePanelProps) {
+function ReportBlock({ entry }: { entry: TraceEntry }) {
   return (
-    <div className="panel">
+    <section className="report-block">
+      <h3 className="report-step">
+        {entry.reportStep ?? '2.x'} {entry.reportCaption ?? entry.title}
+      </h3>
+      <TraceDetails sections={entry.sections} />
+    </section>
+  );
+}
+
+export function TracePanel({
+  traceKeygen,
+  traceEnc,
+  traceDec,
+  reportMode,
+}: TracePanelProps) {
+  const hasData = Boolean(traceKeygen || traceEnc || traceDec);
+  const handlePrint = () => {
+    window.print();
+  };
+
+  return (
+    <div className={`panel ${reportMode ? 'report-panel' : ''}`}>
       <h2>Ход решения с формулами</h2>
       <p className="subtle">
-        После выполнения каждой операции появляется отдельный блок с
-        вычислениями. По умолчанию блоки свернуты.
+        {reportMode
+          ? 'Академичный режим: шаги выведены в формате курсовой работы.'
+          : 'После выполнения каждой операции появляется отдельный блок с вычислениями. По умолчанию блоки свернуты.'}
       </p>
-      {traceKeygen ? <TraceBlock entry={traceKeygen} /> : null}
-      {traceEnc ? <TraceBlock entry={traceEnc} /> : null}
-      {traceDec ? <TraceBlock entry={traceDec} /> : null}
+      {reportMode && hasData ? (
+        <div className="report-actions">
+          <button type="button" className="btn-report-export" onClick={handlePrint}>
+            Экспорт в PDF
+          </button>
+        </div>
+      ) : null}
+      {traceKeygen ? (reportMode ? <ReportBlock entry={traceKeygen} /> : <TraceBlock entry={traceKeygen} />) : null}
+      {traceEnc ? (reportMode ? <ReportBlock entry={traceEnc} /> : <TraceBlock entry={traceEnc} />) : null}
+      {traceDec ? (reportMode ? <ReportBlock entry={traceDec} /> : <TraceBlock entry={traceDec} />) : null}
     </div>
   );
 }

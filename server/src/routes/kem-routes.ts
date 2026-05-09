@@ -2,6 +2,7 @@ import express from 'express';
 import { z } from 'zod';
 import { kemModeSchema } from '../kem-modes';
 import {
+  kemCourseworkComputation,
   kemDecapsulate,
   kemEncapsulate,
   kemKeygen,
@@ -43,6 +44,15 @@ kemRouter.post('/decapsulate', (req, res, next) => {
   try {
     const { mode, ciphertext, secretKey } = bodyDec.parse(req.body);
     res.json(kemDecapsulate(mode, ciphertext, secretKey));
+  } catch (e) {
+    next(e);
+  }
+});
+
+kemRouter.post('/coursework', (req, res, next) => {
+  try {
+    const { mode } = bodyKeygen.parse(req.body);
+    res.json(kemCourseworkComputation(mode));
   } catch (e) {
     next(e);
   }

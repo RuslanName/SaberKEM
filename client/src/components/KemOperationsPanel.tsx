@@ -26,7 +26,7 @@ export function KemOperationsPanel({
   onDecapsulate,
 }: KemOperationsPanelProps) {
   return (
-    <div className="panel">
+    <div className="panel kem-ops-panel">
       <h2>KEM операции</h2>
       <div className="actions-row">
         <button

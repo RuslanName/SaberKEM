@@ -21,7 +21,7 @@ body {
 .app-shell {
   width: 100%;
   min-height: 100vh;
-  padding: 1.25rem 1.5rem;
+  padding: 1.25rem;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: 1rem;
@@ -60,6 +60,19 @@ body {
   .panel:nth-child(2),
   .panel:nth-child(3) {
     grid-column: span 12;
+  }
+}
+
+@media (min-width: 1025px) {
+  .app-shell {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .panel:nth-child(2),
+  .panel:nth-child(3) {
+    height: 100%;
+    min-height: 0;
+    overflow: auto;
   }
 }
 
@@ -168,6 +181,16 @@ button.secondary {
 
 .btn-decapsulate:hover:not(:disabled) {
   background: linear-gradient(135deg, #e5dbff 0%, #f1eaff 100%);
+}
+
+.btn-coursework {
+  background: linear-gradient(135deg, #fff4dd 0%, #fffaf0 100%);
+  border: 1px solid #f2d7a2;
+  color: #805000;
+}
+
+.btn-coursework:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ffedcf 0%, #fff6e6 100%);
 }
 
 button:disabled {
@@ -336,6 +359,109 @@ textarea {
   background: #f4f7ff;
   border-radius: 8px;
   padding: 0.4rem 0.55rem;
+}
+
+.report-panel {
+  background: #fffdfa;
+}
+
+.report-actions {
+  margin: 0.4rem 0 0.75rem;
+}
+
+.btn-report-export {
+  background: linear-gradient(135deg, #2e405f 0%, #405b87 100%);
+  border: 1px solid #324866;
+  color: #fff;
+}
+
+.btn-report-export:hover:not(:disabled) {
+  background: linear-gradient(135deg, #263854 0%, #38527b 100%);
+}
+
+.report-block {
+  border: 1px solid #d8d5ce;
+  border-radius: 8px;
+  background: #fff;
+  padding: 0.8rem;
+  margin-top: 0.65rem;
+}
+
+.report-step {
+  margin: 0 0 0.55rem;
+  font-size: 1rem;
+  color: #1c2f4d;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .app-shell {
+    display: block;
+    padding: 0;
+  }
+
+  .panel:nth-child(1),
+  .panel:nth-child(2),
+  .panel:nth-child(3) {
+    grid-column: auto;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+  }
+
+  .hero,
+  .actions-row,
+  .subtle,
+  .report-actions {
+    display: none !important;
+  }
+
+  .kem-ops-panel {
+    margin-top: 12px;
+    margin-bottom: 12px;
+  }
+
+  .kem-ops-panel h2 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+  }
+
+  .kem-ops-panel label {
+    display: flex !important;
+    margin-top: 8px;
+    margin-bottom: 3px;
+    font-size: 0.8rem;
+    color: #000;
+  }
+
+  .kem-ops-panel textarea {
+    display: block !important;
+    border: 1px solid #cfcfcf;
+    background: #fff;
+    color: #000;
+    font-size: 0.64rem;
+    line-height: 1.25;
+    padding: 5px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+    min-height: 44px;
+  }
+
+  .report-panel .trace-math {
+    border-color: #d8d8d8;
+    background: #fff;
+  }
+
+  .report-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-color: #cfcfcf;
+    margin-top: 12px;
+  }
 }
 
 @media (max-width: 760px) {

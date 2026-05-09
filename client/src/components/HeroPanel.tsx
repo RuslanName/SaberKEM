@@ -6,9 +6,12 @@ type HeroPanelProps = {
   modeLabel: string;
   modeBadgeIcon: ReactNode;
   showLongValues: boolean;
+  reportMode: boolean;
+  canUseReportMode: boolean;
   err: string | null;
   onCycleMode: () => void;
   onToggleLongValues: (checked: boolean) => void;
+  onToggleReportMode: (checked: boolean) => void;
 };
 
 export function HeroPanel({
@@ -16,9 +19,12 @@ export function HeroPanel({
   modeLabel,
   modeBadgeIcon,
   showLongValues,
+  reportMode,
+  canUseReportMode,
   err,
   onCycleMode,
   onToggleLongValues,
+  onToggleReportMode,
 }: HeroPanelProps) {
   return (
     <div className="panel panel-hero-wrap">
@@ -41,16 +47,30 @@ export function HeroPanel({
             {modeBadgeIcon}
             Текущий режим: {modeLabel}
           </button>
-          <label className={`hero-badge hero-checkbox-badge ${showLongValues ? 'is-on' : 'is-off'}`}>
-            <input
-              type="checkbox"
-              className="hero-checkbox"
-              checked={showLongValues}
-              onChange={(e) => onToggleLongValues(e.target.checked)}
-            />
-            <Text size={14} />
-            Длинные значения: {showLongValues ? 'показаны полностью' : 'сокращены'}
-          </label>
+          {!reportMode ? (
+            <label className={`hero-badge hero-checkbox-badge ${showLongValues ? 'is-on' : 'is-off'}`}>
+              <input
+                type="checkbox"
+                className="hero-checkbox"
+                checked={showLongValues}
+                onChange={(e) => onToggleLongValues(e.target.checked)}
+              />
+              <Text size={14} />
+              Длинные значения: {showLongValues ? 'показаны полностью' : 'сокращены'}
+            </label>
+          ) : null}
+          {canUseReportMode ? (
+            <label className={`hero-badge hero-checkbox-badge ${reportMode ? 'is-on' : 'is-off'}`}>
+              <input
+                type="checkbox"
+                className="hero-checkbox"
+                checked={reportMode}
+                onChange={(e) => onToggleReportMode(e.target.checked)}
+              />
+              <Text size={14} />
+              Режим отчёта: {reportMode ? 'включён' : 'выключен'}
+            </label>
+          ) : null}
         </div>
       </div>
       {err ? <p className="error">{err}</p> : null}

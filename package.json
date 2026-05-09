@@ -6,12 +6,11 @@
     "client"
   ],
   "scripts": {
-    "build:native": "npm run build:native -w saber-kem-server",
-    "setup": "npm run build:native && npm run build -w saber-kem-server",
-    "server:dev": "npm run dev -w saber-kem-server",
-    "client:dev": "npm run dev -w saber-kem-client",
-    "dev": "concurrently -n server,client -c blue,green \"npm run dev -w saber-kem-server\" \"npm run dev -w saber-kem-client\"",
-    "test": "npm test -w saber-kem-server"
+    "native:build": "npm run build:native -w saber-kem-server",
+    "setup": "npm run native:build && npm run build -w saber-kem-server",
+    "dev:server": "npm run dev -w saber-kem-server",
+    "dev:client": "npm run dev -w saber-kem-client",
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev -w saber-kem-server\" \"npm run dev -w saber-kem-client\""
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

@@ -6,5 +6,7 @@ export type TraceSection = {
 
 export type TraceEntry = {
   title: string;
+  reportStep?: string;
+  reportCaption?: string;
   sections: TraceSection[];
 };
