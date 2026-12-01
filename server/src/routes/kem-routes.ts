@@ -1,5 +1,6 @@
 import express from 'express';
 import { z } from 'zod';
+import { runKemBenchmark } from '../kem-benchmark';
 import { kemModeSchema } from '../kem-modes';
 import {
   kemCourseworkComputation,
@@ -44,6 +45,14 @@ kemRouter.post('/decapsulate', (req, res, next) => {
   try {
     const { mode, ciphertext, secretKey } = bodyDec.parse(req.body);
     res.json(kemDecapsulate(mode, ciphertext, secretKey));
+  } catch (e) {
+    next(e);
+  }
+});
+
+kemRouter.post('/benchmark', (_req, res, next) => {
+  try {
+    res.json(runKemBenchmark());
   } catch (e) {
     next(e);
   }

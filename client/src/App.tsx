@@ -6,6 +6,7 @@ import {
   postCoursework,
   type CourseworkResult,
 } from './api';
+import { BenchmarkPanel } from './components/BenchmarkPanel';
 import { HeroPanel } from './components/HeroPanel';
 import { KemOperationsPanel } from './components/KemOperationsPanel';
 import { TracePanel } from './components/TracePanel';
@@ -154,6 +155,7 @@ export function App() {
         traceDec={traceDec}
         reportMode={reportMode}
       />
+      <BenchmarkPanel operationsBusy={busy} hidden={!courseworkResult} />
     </main>
   );
 }

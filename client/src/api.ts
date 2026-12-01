@@ -135,3 +135,19 @@ export function postDemo(mode: KemMode, exposeSensitive: boolean) {
 export function postCoursework(mode: KemMode) {
   return postJson<CourseworkResult>('/api/kem/coursework', { mode });
 }
+
+type BenchmarkTiming = { medianUs: number; p95Us: number };
+
+export type BenchmarkResult = {
+  iterations: number;
+  warmupIterations: number;
+  modes: {
+    mode: KemMode;
+    sizes: Pick<KeygenMeta, 'publicKeyBytes' | 'secretKeyBytes' | 'ciphertextBytes' | 'sharedSecretBytes'>;
+    timings: Record<'keygen' | 'encapsulate' | 'decapsulate', BenchmarkTiming>;
+  }[];
+};
+
+export function postBenchmark() {
+  return postJson<BenchmarkResult>('/api/kem/benchmark', {});
+}
